@@ -1,6 +1,6 @@
 <div align="center">
   <h1>🔬 DermaMNIST AI</h1>
-  <p><strong>Advanced Deep Learning Network for Dermatoscopic Lesion Triage</strong></p>
+  <p><strong>An educational demo of skin-lesion image classification</strong></p>
 
   <p>
     <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" /></a>
@@ -18,13 +18,21 @@
 
 ## 📖 Overview
 
-DermaMNIST AI is a full-stack, production-ready machine learning application designed to classify dermatoscopic images into one of 7 distinct skin lesion categories. Transitioning from a raw Jupyter Notebook to a deployable microservice architecture, this project features an ultra-fast REST API and a premium, glassmorphic Next.js web interface.
+DermaMNIST AI is a deployed educational prototype that classifies dermatoscopic images into one of 7 skin-lesion categories. It puts a small model from a summer-school notebook behind a FastAPI service with a Next.js web interface. It is not clinically validated.
 
-### 🧠 Model Diagnostics
+### 🧠 Model
 - **Input Tensor:** `3 × 28 × 28` (RGB)
-- **Architecture:** 7-Class Diagnostic Triage (SimpleCNN / ResNet18)
-- **Base Accuracy:** ~69.99%
-- **Macro OvR AUC:** ~0.8803
+- **Architecture:** SimpleCNN, two convolutional blocks and a linear classifier, 7 classes (the code can also load a ResNet18)
+
+Results for the baseline configuration (5 epochs, one seed, **validation** split):
+
+| Metric | Value |
+|---|---|
+| Accuracy | 0.700 |
+| Balanced accuracy | 0.265 |
+| Macro one-vs-rest AUC | 0.880 |
+
+Accuracy is misleading here: about 67% of the images are melanocytic nevi, so always predicting that class would already score about 0.67. Balanced accuracy, the mean recall over the 7 classes, shows how weak the model is on the rarer lesions (always predicting one class would score 0.143).
 
 ---
 
@@ -119,5 +127,5 @@ The underlying DermaMNIST model and experimental work were developed as part of 
 ### Deployment & Engineering
 - Paul Yao Kudaya
 
-> This deployment extends the original collaborative research work with a production-oriented web interface and model inference service, providing an interactive demonstration of the trained computer vision model.
+> This deployment extends the original collaborative research work with a web interface and model inference service, providing an interactive demonstration of the trained computer vision model.
 
