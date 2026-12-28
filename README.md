@@ -24,7 +24,7 @@ DermaMNIST AI is a deployed educational prototype that classifies dermatoscopic 
 - **Input Tensor:** `3 × 28 × 28` (RGB)
 - **Architecture:** SimpleCNN, two convolutional blocks and a linear classifier, 7 classes (the code can also load a ResNet18)
 
-Results for the baseline configuration (5 epochs, one seed, **validation** split):
+The deployed weights are the project's baseline run (5 epochs, seed 0), not its best configuration. Results on the **validation** split:
 
 | Metric | Value |
 |---|---|
@@ -99,7 +99,7 @@ Next.js applications deploy natively to [Vercel](https://vercel.com/) with zero 
    - `NEXT_PUBLIC_API_URL` = `https://your-api.onrender.com`
 4. Deploy!
 
-> **Security Tip:** Once the frontend is live, go back to your backend hosting platform and set the `ALLOWED_ORIGINS` environment variable to your frontend's Vercel URL to secure the API.
+> **Security Tip:** Once the frontend is live, go back to your backend hosting platform and set the `ALLOWED_ORIGINS` environment variable to your frontend's Vercel URL, so that only your site can call the API from a browser. CORS does not stop direct requests, and it does not replace authentication, rate limiting or server-side checks.
 
 ---
 
