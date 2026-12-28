@@ -63,7 +63,7 @@ export default function Home() {
               DermaMNIST AI
             </h1>
             <p className="text-sm text-slate-400 font-light tracking-wide max-w-lg">
-              Advanced deep learning network for dermatoscopic lesion triage and diagnostic assistance.
+              An educational demo that classifies dermatoscopic images with a small neural network. It is often wrong, especially on rarer lesions.
             </p>
           </div>
         </header>
@@ -143,9 +143,9 @@ export default function Home() {
                   <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 flex items-start gap-3">
                     <svg className="w-5 h-5 text-rose-400 shrink-0 mt-0.5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                     <div>
-                      <span className="font-bold text-rose-300 text-sm block mb-1">High-Risk Lesion Detected</span>
+                      <span className="font-bold text-rose-300 text-sm block mb-1">Top guess: a cancerous or precancerous class</span>
                       <span className="text-rose-200/70 text-xs leading-relaxed">
-                        The model identified patterns consistent with {result.prediction}. In a clinical setting, this would mandate immediate dermatological review.
+                        The model&apos;s top guess is {result.prediction}. This is a demo output, not a diagnosis, and a different result would not mean a lesion is safe. If a skin lesion worries you, see a doctor.
                       </span>
                     </div>
                   </div>
@@ -184,7 +184,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-[10px] text-slate-600 mt-6 max-w-xl mx-auto leading-relaxed">
-          This deployment extends the original collaborative research work with a production-oriented web interface and model inference service, providing an interactive demonstration of the trained computer vision model.
+          This deployment extends the original collaborative research work with a web interface and model inference service, providing an interactive demonstration of the trained computer vision model.
         </p>
       </footer>
     </main>

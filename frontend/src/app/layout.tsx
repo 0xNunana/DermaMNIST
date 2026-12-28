@@ -9,7 +9,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: "DermaMNIST AI | Lesion Classifier",
-  description: "Advanced Deep Learning Skin Lesion Classifier",
+  description: "Educational demo of skin-lesion image classification. Not for diagnosis.",
 };
 
 export default function RootLayout({

@@ -8,7 +8,7 @@ export const ModelMetadata: React.FC = () => {
       
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">
-          System Diagnostics
+          About the model
         </h3>
         <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
       </div>
@@ -23,16 +23,16 @@ export const ModelMetadata: React.FC = () => {
           <span className="font-mono text-slate-200">3 × 28 × 28 RGB</span>
         </div>
         <div className="space-y-1">
-          <span className="text-slate-500 block">Base Accuracy</span>
-          <span className="font-mono text-brand-cyan">69.99%</span>
+          <span className="text-slate-500 block">Baseline accuracy (validation)</span>
+          <span className="font-mono text-brand-cyan">70.0%</span>
         </div>
         <div className="space-y-1">
-          <span className="text-slate-500 block">Macro AUC</span>
-          <span className="font-mono text-brand-cyan">0.8803</span>
+          <span className="text-slate-500 block">Balanced accuracy (validation)</span>
+          <span className="font-mono text-brand-cyan">26.5%</span>
         </div>
         <div className="col-span-2 space-y-1">
-          <span className="text-slate-500 block">Target Architecture</span>
-          <span className="font-mono text-slate-200">7-Class Diagnostic Triage</span>
+          <span className="text-slate-500 block">Architecture</span>
+          <span className="font-mono text-slate-200">Small CNN, 7 classes</span>
         </div>
       </div>
     </div>
