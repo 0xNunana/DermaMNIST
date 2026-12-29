@@ -38,7 +38,8 @@ INFERENCE_TRANSFORM = transforms.Compose([
 def run_inference(image_bytes: bytes, model: torch.nn.Module, device: str = "cpu") -> PredictionResponse:
     start_time = time.perf_counter()
     
-    # 1. Ephemeral PIL processing (image is never written to disk)
+    # 1. Decode in memory. This code saves nothing, but the web framework may hold a larger
+    #    upload in a temporary file while the request is processed.
     raw_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     tensor = INFERENCE_TRANSFORM(raw_image).unsqueeze(0).to(device)
     
